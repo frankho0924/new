@@ -1,0 +1,35 @@
+﻿@model intentoss.Models.Venta
+
+<h2>Detalle de Venta</h2>
+
+<table class="table table-bordered">
+    <tr><th>Cliente</th><td>@Model.Cliente?.NombreCompleto</td></tr>
+    <tr><th>Fecha</th><td>@Model.Fecha</td></tr>
+    <tr><th>Total</th><td>$ @Model.Total</td></tr>
+</table>
+
+<h4>Productos</h4>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var d in Model.Detalles!)
+        {
+            <tr>
+                <td>@d.Producto?.Nombre</td>
+                <td>@d.Cantidad</td>
+                <td>$ @d.PrecioUnitario</td>
+                <td>$ @d.Subtotal</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="/Ventas" class="btn btn-secondary">Volver</a>

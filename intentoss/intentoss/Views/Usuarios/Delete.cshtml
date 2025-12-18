@@ -1,0 +1,16 @@
+﻿@model intentoss.Models.Usuario
+
+<h2>Eliminar Usuario</h2>
+
+<p>¿Estás seguro de eliminar a este usuario?</p>
+
+<table class="table table-bordered">
+    <tr><th>Nombre</th><td>@Model.NombreCompleto</td></tr>
+    <tr><th>Documento</th><td>@Model.Documento</td></tr>
+    <tr><th>Email</th><td>@Model.Email</td></tr>
+</table>
+
+<form method="post">
+    <button class="btn btn-danger">Eliminar</button>
+    <a href="/Usuarios" class="btn btn-secondary">Cancelar</a>
+</form>

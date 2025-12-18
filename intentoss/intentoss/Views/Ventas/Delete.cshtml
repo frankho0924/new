@@ -1,0 +1,16 @@
+﻿@model intentoss.Models.Venta
+
+<h2>Eliminar Venta</h2>
+
+<p>¿Desea eliminar esta venta? Se revertirá el stock.</p>
+
+<table class="table table-bordered">
+    <tr><th>Cliente</th><td>@Model.Cliente?.NombreCompleto</td></tr>
+    <tr><th>Fecha</th><td>@Model.Fecha</td></tr>
+    <tr><th>Total</th><td>$ @Model.Total</td></tr>
+</table>
+
+<form method="post">
+    <button class="btn btn-danger">Eliminar</button>
+    <a href="/Ventas" class="btn btn-secondary">Cancelar</a>
+</form>

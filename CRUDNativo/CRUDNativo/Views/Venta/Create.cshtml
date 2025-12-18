@@ -1,0 +1,29 @@
+﻿@model CRUDNativo.Models.Venta
+
+@{
+    ViewData["Title"] = "Crear Venta";
+    var productos = ViewBag.Productos as List<CRUDNativo.Models.Producto>;
+}
+
+<h2>Crear Venta</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="form-group">
+        <label>Producto</label>
+        <select asp-for="ProductoId" class="form-control">
+            <option value="">Seleccione un producto</option>
+            @foreach (var p in productos)
+            {
+                <option value="@p.Id">@p.Nombre</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Cantidad</label>
+        <input asp-for="Cantidad" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+</form>

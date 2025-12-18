@@ -1,0 +1,19 @@
+﻿@model CRUDNativo.Models.Producto
+
+<h2>Editar Producto</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div>
+        <label>Nombre</label>
+        <input asp-for="Nombre" />
+    </div>
+
+    <div>
+        <label>Precio</label>
+        <input asp-for="Precio" />
+    </div>
+
+    <button type="submit">Guardar</button>
+</form>

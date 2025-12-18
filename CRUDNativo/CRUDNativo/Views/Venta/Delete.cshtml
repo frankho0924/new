@@ -1,0 +1,17 @@
+﻿@model CRUDNativo.Models.Venta
+
+<h2>Eliminar Venta</h2>
+
+<p>¿Seguro que quieres eliminar esta venta?</p>
+
+<ul>
+    <li>Producto: @Model.Producto?.Nombre</li>
+    <li>Cantidad: @Model.Cantidad</li>
+    <li>Total: @Model.Total</li>
+</ul>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+</form>
+

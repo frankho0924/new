@@ -1,0 +1,39 @@
+﻿@model IEnumerable<CRUDNativo.Models.Venta>
+
+@{
+    ViewData["Title"] = "Ventas";
+}
+
+<h2>Ventas</h2>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Crear Venta</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Fecha</th>
+            <th>Total</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@(item.Producto?.Nombre ?? "NO ASIGNADO")</td>
+                <td>@item.Cantidad</td>
+                <td>@item.Fecha.ToShortDateString()</td>
+                <td>@item.Total</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

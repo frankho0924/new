@@ -1,0 +1,68 @@
+﻿@model intentoss.Models.Venta
+
+@{
+    var clientes = (List<intentoss.Models.Cliente>)ViewBag.Clientes;
+    var productos = (List<intentoss.Models.Producto>)ViewBag.Productos;
+}
+
+<h2>Editar Venta</h2>
+
+<form method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label>Cliente</label>
+        <select asp-for="ClienteId" class="form-control">
+            @foreach (var c in clientes)
+            {
+                if (c.Id == Model.ClienteId)
+                {
+                    <option value="@c.Id" selected>@c.NombreCompleto</option>
+                }
+                else
+                {
+                    <option value="@c.Id">@c.NombreCompleto</option>
+                }
+            }
+        </select>
+    </div>
+
+    <h4 class="mt-4">Productos de la venta</h4>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Stock</th>
+                <th>Cantidad</th>
+                <th>Precio</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in productos)
+            {
+                var detalle = Model.Detalles!.FirstOrDefault(d => d.ProductoId == p.Id);
+                int cantidad = detalle != null ? detalle.Cantidad : 0;
+                decimal subtotal = detalle != null ? detalle.Subtotal : 0;
+
+                <tr>
+                    <td>@p.Nombre</td>
+                    <td>@p.Stock</td>
+
+                    <td>
+                        <input type="hidden" name="ProductoId" value="@p.Id" />
+                        <input type="number" name="Cantidad" value="@cantidad" min="0" class="form-control" />
+                    </td>
+
+                    <td>$ @p.PrecioUnitario</td>
+                    <td>$ @subtotal</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <button class="btn btn-success mt-3">Actualizar</button>
+    <a href="/Ventas" class="btn btn-secondary mt-3">Cancelar</a>
+</form>

@@ -1,0 +1,31 @@
+﻿@model intentoss.Models.Usuario
+
+<h2>Editar Usuario</h2>
+
+<form method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label>Nombre completo</label>
+        <input asp-for="NombreCompleto" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Documento</label>
+        <input asp-for="Documento" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Usuario</label>
+        <input asp-for="UserName" class="form-control" />
+    </div>
+
+    <button class="btn btn-warning mt-3">Guardar</button>
+    <a class="btn btn-secondary mt-3" href="/Usuarios">Volver</a>
+</form>

@@ -1,0 +1,32 @@
+﻿@model IEnumerable<intentoss.Models.Venta>
+
+<h2>Ventas</h2>
+
+<p>
+    <a class="btn btn-primary" href="/Ventas/Create">Registrar Venta</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Fecha</th>
+            <th>Total</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var v in Model)
+        {
+            <tr>
+                <td>@v.Cliente?.NombreCompleto</td>
+                <td>@v.Fecha.ToShortDateString()</td>
+                <td>$ @v.Total</td>
+                <td>
+                    <a class="btn btn-info btn-sm" href="/Ventas/Details/@v.Id">Detalles</a>
+                    <a class="btn btn-danger btn-sm" href="/Ventas/Delete/@v.Id">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
